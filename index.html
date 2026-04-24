@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Творческое портфолио</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* фон */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px);
+    transform: scale(1.2);
+    z-index: -1;
+}
+
+/* контейнер */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* ГАЛЕРЕЯ (УЛУЧШЕННАЯ) */
+.sidebar {
+    width: 260px;
+    padding: 15px;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(30px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+/* стильный скролл */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.6);
+}
+
+.sidebar img {
+    width: 100%;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+/* hover */
+.sidebar img:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* активное */
+.active {
+    opacity: 1 !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* центр */
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+}
+
+/* стекло */
+.header-glass {
+    margin-bottom: 20px;
+    padding: 25px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(40px);
+    border-radius: 20px;
+}
+
+/* фото */
+#mainImage {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* кнопки */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 24px;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.prev { left: -80px; }
+.next { right: -80px; }
+
+/* подпись */
+#caption {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* lightbox */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+/* мобилка */
+@media (max-width: 768px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    /* галерея снизу */
+    .sidebar {
+        order: 2;
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 12px;
+        padding: 12px;
+
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(25px);
+
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar img {
+        width: 110px;
+        flex-shrink: 0;
+        border-radius: 16px;
+        scroll-snap-align: center;
+    }
+
+    .main {
+        order: 1;
+        padding: 10px;
+    }
+
+    #mainImage {
+        max-width: 100%;
+        max-height: 55vh;
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .header-glass {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    /* убираем стрелки */
+    .nav-btn {
+        display: none !important;
+    } 
+
+    /* точки как в iPhone */
+    .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    }
+
+    .dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    transition: 0.3s;
+    }
+
+    .dots .active-dot {
+    background: white;
+    transform: scale(1.4);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="container">
+
+<div class="sidebar" id="gallery"></div>
+
+<div class="main">
+<div class="content">
+
+<div class="header-glass">
+<h1>Творческое портфолио</h1>
+<p>Каждый запечатлённый момент — это новый этап в жизни!</p>
+<p>
+Студент 1 курса Сафронова Ангелина<br>
+11 лет в художественной сфере<br>
+5 лет обучалась в художественной школе
+</p>
+</div>
+
+<div class="nav-btn prev" onclick="prev()">←</div>
+
+<img id="mainImage" onclick="openLightbox()">
+
+<div class="nav-btn next" onclick="next()">→</div>
+
+<div id="caption"></div>
+
+</div>
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightboxImg">
+</div>
+
+<script>
+let images = [
+{src:"images/cover.jpg", text:"Творческое портфолио"},
+{src:"images/1.jpg", text:"Посвящение в первокурсники"},
+{src:"images/2.jpg", text:"Первая выставка работ на 1 курсе на тему: декабристское восстание"},
+{src:"images/3.jpg", text:"Моя работа для выставки"},
+{src:"images/4.jpg", text:"Первый просмотр работ на сессии"},
+{src:"images/5.jpg", text:"Учебная поездка в Юргу"},
+{src:"images/6.jpg", text:"Предпросмотр работ за второй семестр"},
+{src:"images/7.jpg", text:""},
+{src:"images/8.jpg", text:"Спортивные соревнования между факультетами ТГПУ"}
+];
+
+let index = 0;
+let img = document.getElementById("mainImage");
+
+function show(i){
+    index = i;
+
+    img.src = images[i].src;
+    document.getElementById("caption").innerText = images[i].text;
+    document.getElementById("bg").style.backgroundImage = `url(${images[i].src})`;
+
+    document.querySelectorAll(".sidebar img").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".sidebar img")[i].classList.add("active");
+}
+
+function next(){ show((index + 1) % images.length); }
+function prev(){ show((index - 1 + images.length) % images.length); }
+
+let gallery = document.getElementById("gallery");
+
+images.forEach((el,i)=>{
+    let im = document.createElement("img");
+    im.src = el.src;
+    im.onclick = ()=>show(i);
+    gallery.appendChild(im);
+});
+
+/* hover + tilt */
+img.addEventListener("mousemove", e => {
+    let rect = img.getBoundingClientRect();
+    let x = e.clientX - rect.left;
+    let y = e.clientY - rect.top;
+
+    let rotateX = (y / rect.height - 0.5) * -8;
+    let rotateY = (x / rect.width - 0.5) * 8;
+
+    img.style.transform = `scale(1.07) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+img.addEventListener("mouseleave", () => {
+    img.style.transform = "scale(1)";
+});
+
+/* lightbox */
+function openLightbox(){
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("lightboxImg").src = images[index].src;
+}
+
+function closeLightbox(){
+    document.getElementById("lightbox").style.display = "none";
+}
+
+/* ===== iOS swipe ===== */
+
+let startX = 0;
+let currentX = 0;
+let isSwiping = false;
+
+img.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    isSwiping = true;
+    img.style.transition = "none";
+});
+
+img.addEventListener("touchmove", e => {
+    if (!isSwiping) return;
+
+    currentX = e.touches[0].clientX;
+    let diff = currentX - startX;
+
+    img.style.transform = `translateX(${diff}px) scale(0.94)`;
+    img.style.opacity = 0.75;
+
+    document.getElementById("bg").style.filter = "blur(60px)";
+});
+
+img.addEventListener("touchend", () => {
+    let diff = currentX - startX;
+
+    img.style.transition = "all 0.35s ease";
+
+    if (diff < -80) animateSwitch("next");
+    else if (diff > 80) animateSwitch("prev");
+    else {
+        img.style.transform = "translateX(0) scale(1)";
+        img.style.opacity = 1;
+    }
+
+    document.getElementById("bg").style.filter = "blur(40px)";
+    isSwiping = false;
+});
+
+/* карточная анимация */
+function animateSwitch(direction) {
+
+    img.style.opacity = 0;
+    img.style.transform = direction === "next"
+        ? "translateX(-120px) scale(0.9)"
+        : "translateX(120px) scale(0.9)";
+
+    setTimeout(() => {
+        if (direction === "next") next();
+        else prev();
+
+        img.style.transition = "none";
+        img.style.transform = direction === "next"
+            ? "translateX(120px)"
+            : "translateX(-120px)";
+
+        setTimeout(() => {
+            img.style.transition = "all 0.35s ease";
+            img.style.transform = "translateX(0)";
+            img.style.opacity = 1;
+        }, 20);
+
+    }, 200);
+}
+
+show(0);
+</script>
+
+</body>
+</html>
